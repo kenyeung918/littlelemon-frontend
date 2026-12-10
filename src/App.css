@@ -90,3 +90,23 @@ footer{
     flex-direction: column;
   }
 }
+
+form {
+  display: grid;
+  max-width: 400px;
+  gap: 20px;
+  margin: 50px auto;
+}
+
+input,
+select,
+button {
+  padding: 10px;
+}
+
+button {
+  background: #f4ce14;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}

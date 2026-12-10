@@ -1,9 +1,11 @@
 import Homepage from "./Homepage";
+import BookingPage from "./BookingPage";
 
 function Main(){
     return (
         <main>
             <Homepage />
+            <BookingPage />
             <section className="hero">
                 <div className="hero-image">
                     <img
