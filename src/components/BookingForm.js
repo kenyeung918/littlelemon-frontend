@@ -1,12 +1,17 @@
 import { useState } from "react";
 
-function BookingForm() {
+function BookingForm({ availableTimes, dispatch }) {
+  console.log(
+  "availableTimes=",
+  availableTimes,
+  typeof availableTimes
+);
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [guests, setGuests] = useState(1);
   const [occasion, setOccasion] = useState("Birthday");
 
-  const handleSubmit = (e) => {
+  function handleSubmit(e) {
     e.preventDefault();
 
     console.log({
@@ -15,7 +20,7 @@ function BookingForm() {
       guests,
       occasion,
     });
-  };
+  }
 
   return (
     <form onSubmit={handleSubmit}>
@@ -27,9 +32,13 @@ function BookingForm() {
         type="date"
         id="res-date"
         value={date}
-        onChange={(e) =>
-          setDate(e.target.value)
-        }
+        onChange={(e) => {
+          setDate(e.target.value);
+
+          if (dispatch) {
+            dispatch(new Date(e.target.value));
+          }
+        }}
       />
 
       <label htmlFor="res-time">
@@ -38,16 +47,21 @@ function BookingForm() {
 
       <select
         id="res-time"
-        value={time}          
-        onChange={(e) =>
-          setTime(e.target.value)
-        }
+        value={time}
+        onChange={(e) => setTime(e.target.value)}
       >
-        <option value="">Select Time</option>
-        <option>17:00</option>
-        <option>18:00</option>
-        <option>19:00</option>
-        <option>20:00</option>
+        <option value="">
+          Select Time
+        </option>
+
+        {availableTimes.map((t) => (
+          <option
+            key={t}
+            value={t}
+          >
+            {t}
+          </option>
+        ))}
       </select>
 
       <label htmlFor="guests">
@@ -60,9 +74,7 @@ function BookingForm() {
         min="1"
         max="10"
         value={guests}
-        onChange={(e) =>
-          setGuests(e.target.value)
-        }
+        onChange={(e) => setGuests(e.target.value)}
       />
 
       <label htmlFor="occasion">
@@ -72,12 +84,15 @@ function BookingForm() {
       <select
         id="occasion"
         value={occasion}
-        onChange={(e) =>
-          setOccasion(e.target.value)
-        }
+        onChange={(e) => setOccasion(e.target.value)}
       >
-        <option>Birthday</option>
-        <option>Anniversary</option>
+        <option value="Birthday">
+          Birthday
+        </option>
+
+        <option value="Anniversary">
+          Anniversary
+        </option>
       </select>
 
       <button type="submit">

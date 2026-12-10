@@ -1,15 +1,15 @@
 import Homepage from "./Homepage";
 import BookingPage from "./BookingPage";
 
-function Main({availableTimes}){
+function Main({availableTimes, dispatch}){
     return (
         <main>
             <Homepage />
-            <BookingPage vaailableTimes = {availableTimes}/>
+            <BookingPage availableTimes = {availableTimes} dispatch={dispatch}/>
             <section className="hero">
                 <div className="hero-image">
                     <img
-                    src="././public/images/restauranfood.jpg"
+                    src="/images/restauranfood.jpg"
                     alt="restaurant"
                     />
                 </div>
