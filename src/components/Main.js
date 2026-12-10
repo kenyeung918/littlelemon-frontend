@@ -1,18 +1,10 @@
+import Homepage from "./Homepage";
+
 function Main(){
     return (
         <main>
+            <Homepage />
             <section className="hero">
-                <div className="hero-text">
-                <h1>Little Lemon</h1>
-                <h2>Chicage</h2>
-
-                <p>
-                    We are a family owned Mediterranean restaurant,
-                    focused on traditional recipes served with a
-                    modern twist.
-                </p>
-                <button>Reserve a table</button>
-                </div>
                 <div className="hero-image">
                     <img
                     src="././public/images/restauranfood.jpg"
