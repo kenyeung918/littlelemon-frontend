@@ -1,10 +1,13 @@
 import BookingForm from "./BookingForm";
 
-function BookingPage(){
+function BookingPage(availableTimes){
     return(
         <main>
             <h1> Reserve a Table</h1>
-            <BookingForm />
+            <BookingForm 
+                availableTimes={availableTimes}
+            />
+            
         </main>
     );
 }

@@ -1,11 +1,11 @@
 import Homepage from "./Homepage";
 import BookingPage from "./BookingPage";
 
-function Main(){
+function Main({availableTimes}){
     return (
         <main>
             <Homepage />
-            <BookingPage />
+            <BookingPage vaailableTimes = {availableTimes}/>
             <section className="hero">
                 <div className="hero-image">
                     <img
