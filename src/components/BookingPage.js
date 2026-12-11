@@ -5,7 +5,7 @@ function BookingPage({
   dispatch
 }) {
   return (
-    <main>
+    <main id="booking">
       <h1>Reserve a Table</h1>
 
       <BookingForm
