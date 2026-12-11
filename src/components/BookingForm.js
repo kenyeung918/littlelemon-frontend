@@ -38,6 +38,7 @@ function BookingForm({ availableTimes, dispatch }) {
       <input
         type="date"
         id="res-date"
+        required
         value={date}
         onChange={(e) => {
           setDate(e.target.value);
@@ -54,6 +55,7 @@ function BookingForm({ availableTimes, dispatch }) {
 
       <select
         id="res-time"
+        required
         value={time}
         onChange={(e) => setTime(e.target.value)}
       >
@@ -78,6 +80,7 @@ function BookingForm({ availableTimes, dispatch }) {
       <input
         type="number"
         id="guests"
+        required
         min="1"
         max="10"
         value={guests}
@@ -90,6 +93,7 @@ function BookingForm({ availableTimes, dispatch }) {
 
       <select
         id="occasion"
+        required
         value={occasion}
         onChange={(e) => setOccasion(e.target.value)}
       >
