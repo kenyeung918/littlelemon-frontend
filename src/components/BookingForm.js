@@ -8,6 +8,11 @@ function BookingForm({ availableTimes, dispatch }) {
   const [time, setTime] = useState("");
   const [guests, setGuests] = useState(1);
   const [occasion, setOccasion] = useState("Birthday");
+  const isFormValid = 
+  date !== "" &&
+  time !== "" &&
+  guests >= 1 &&
+  guests <= 10;
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -95,9 +100,9 @@ function BookingForm({ availableTimes, dispatch }) {
         <option value="Anniversary">
           Anniversary
         </option>
-      </select>
+      </select>      
 
-      <button type="submit">
+      <button type="submit" disabled={!isFormValid}>
         Make Your Reservation
       </button>
     </form>

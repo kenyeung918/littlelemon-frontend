@@ -5,18 +5,9 @@ import Main from "./components/Main";
 import Footer from "./components/Footer";
 
 import { useReducer } from "react";
-import { fetchAPI } from "./api";
-
+import {initializeTimes, updateTimes} from "./bookingUtils";
 import {BrowserRouter, Routes, Route} from "react-router-dom"
 import ConfirmedBooking from "./components/Confirmed Booking";
-
-function initializeTimes() {
-  return fetchAPI(new Date());
-}
-
-function updateTimes(state, date) {
-  return fetchAPI(date);
-}
 
 function App() {
   const [availableTimes, dispatch] =
