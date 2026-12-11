@@ -1,6 +1,6 @@
 function Nav() {
     return(
-        <nav>
+        <nav aria-label="Main Navigation">
             <ul className="nav-list">
                 <li>Home</li>
                 <li>About</li>

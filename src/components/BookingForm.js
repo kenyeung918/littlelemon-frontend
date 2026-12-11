@@ -106,7 +106,7 @@ function BookingForm({ availableTimes, dispatch }) {
         </option>
       </select>      
 
-      <button type="submit" disabled={!isFormValid}>
+      <button type="submit" disabled={!isFormValid} aria-label="Submit reservation">
         Make Your Reservation
       </button>
     </form>

@@ -4,7 +4,7 @@ import BookingPage from "./BookingPage";
 function Main({availableTimes, dispatch}){
     return (
         <main>
-            <Homepage />
+            {/*<Homepage />*/}
             <BookingPage availableTimes = {availableTimes} dispatch={dispatch}/>
             <section className="hero">
                 <div className="hero-image">
