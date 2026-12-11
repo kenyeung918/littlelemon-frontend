@@ -7,6 +7,9 @@ import Footer from "./components/Footer";
 import { useReducer } from "react";
 import { fetchAPI } from "./api";
 
+import {BrowserRouter, Routes, Route} from "react-router-dom"
+import ConfirmedBooking from "./components/Confirmed Booking";
+
 function initializeTimes() {
   return fetchAPI(new Date());
 }
@@ -23,15 +26,17 @@ function App() {
       initializeTimes
     );
 
-  return (
-    <>
+  return (  
+    <BrowserRouter>
       <Header />
-      <Main
-        availableTimes={availableTimes}
-        dispatch={dispatch}
-      />
+      <Routes>
+        <Route path="/" element={<Main availableTimes={availableTimes} dispatch={dispatch} />} />
+        <Route path="/confirmed" element={<ConfirmedBooking />} />
+      </Routes>
+
       <Footer />
-    </>
+
+      </BrowserRouter>      
   );
 }
 

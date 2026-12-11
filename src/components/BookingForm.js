@@ -1,11 +1,9 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { submitAPI } from "../api";
 
 function BookingForm({ availableTimes, dispatch }) {
-  console.log(
-  "availableTimes=",
-  availableTimes,
-  typeof availableTimes
-);
+  const navigate = useNavigate();
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [guests, setGuests] = useState(1);
@@ -14,12 +12,16 @@ function BookingForm({ availableTimes, dispatch }) {
   function handleSubmit(e) {
     e.preventDefault();
 
-    console.log({
+    const formData = {
       date,
       time,
       guests,
       occasion,
-    });
+    };
+    const success = submitAPI(formData);
+    if (success){
+      navigate("/confirmed");
+    }
   }
 
   return (

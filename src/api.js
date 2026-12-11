@@ -7,3 +7,7 @@ export function fetchAPI(date) {
     "21:00"
   ];
 }
+
+export function submitAPI(formData){
+  return true;
+}
